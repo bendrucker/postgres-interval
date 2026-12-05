@@ -1,4 +1,8 @@
 declare namespace PostgresInterval {
+  type TemporalDuration = typeof globalThis extends {
+    Temporal: { Duration: new (...args: never[]) => infer D }
+  } ? D : unknown;
+
   export interface IPostgresInterval {
     years: number;
     months: number;
@@ -68,7 +72,7 @@ declare namespace PostgresInterval {
      *
      * Postgres mixed-sign intervals (e.g. `1 mon -1 days`) throw a `RangeError`, because `Temporal.Duration` requires a single sign across all fields.
      *
-     * The `Temporal` types are not yet in the default TypeScript lib. For this signature to resolve, your project needs Temporal lib types (the TypeScript lib once available, or `@js-temporal/polyfill` types).
+     * The return type is `Temporal.Duration` when your project declares a global `Temporal` (the `esnext.temporal` lib, or a polyfill's global types), and `unknown` otherwise.
      *
      * ```js
      * var parse = require('postgres-interval')
@@ -78,7 +82,7 @@ declare namespace PostgresInterval {
      * // PT1H2M3S
      * ```
      */
-    toTemporalDuration(): Temporal.Duration;
+    toTemporalDuration(): TemporalDuration;
   }
 }
 
