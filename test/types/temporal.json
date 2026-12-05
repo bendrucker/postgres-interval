@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": false,
+    "types": [],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "lib": [
+      "ES2024",
+      "esnext.temporal"
+    ]
+  },
+  "files": [
+    "temporal.ts"
+  ]
+}

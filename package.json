@@ -14,7 +14,7 @@
     "node": ">=12"
   },
   "scripts": {
-    "test": "standard && tape test.js"
+    "test": "standard && tape test.js && tsc -p test/types/no-temporal.json && tsc -p test/types/temporal.json"
   },
   "keywords": [
     "postgres",
@@ -24,7 +24,8 @@
   "dependencies": {},
   "devDependencies": {
     "standard": "^17.0.0",
-    "tape": "^5.0.0"
+    "tape": "^5.0.0",
+    "typescript": "^7.0.2"
   },
   "files": [
     "index.js",
