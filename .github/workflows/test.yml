@@ -18,4 +18,4 @@ jobs:
         - "26"
 name: tests
 "on":
-- push
+- pull_request
