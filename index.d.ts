@@ -3,7 +3,7 @@ declare namespace PostgresInterval {
     Temporal: { Duration: new (...args: never[]) => infer D }
   } ? D : unknown;
 
-  export interface IPostgresInterval {
+  export interface IPlainPostgresInterval {
     years: number;
     months: number;
     days: number;
@@ -11,7 +11,9 @@ declare namespace PostgresInterval {
     minutes: number;
     seconds: number;
     milliseconds: number;
+  }
 
+  export interface IPostgresInterval extends IPlainPostgresInterval {
     /**
      * Returns an interval string. This allows the interval object to be passed into prepared statements.
      *
@@ -84,6 +86,17 @@ declare namespace PostgresInterval {
      */
     toTemporalDuration(): TemporalDuration;
   }
+
+  /**
+   * Parses a Postgres interval string into a plain object, without the methods of {@link IPostgresInterval}.
+   *
+   * ```js
+   * var PostgresInterval = require('postgres-interval')
+   * PostgresInterval.parse('01:02:03')
+   * // => { years: 0, months: 0, days: 0, hours: 1, minutes: 2, seconds: 3, milliseconds: 0 }
+   * ```
+   */
+  export function parse(raw: string): IPlainPostgresInterval;
 }
 
 /**
@@ -103,6 +116,6 @@ declare namespace PostgresInterval {
  *
  * @param raw A Postgres interval string.
  */
-declare function PostgresInterval(raw: string): PostgresInterval.IPostgresInterval;
+declare function PostgresInterval(raw?: string): PostgresInterval.IPostgresInterval;
 
 export = PostgresInterval;
