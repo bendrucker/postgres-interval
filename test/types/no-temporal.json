@@ -11,6 +11,7 @@
     ]
   },
   "files": [
-    "no-temporal.ts"
+    "no-temporal.ts",
+    "api.ts"
   ]
 }
