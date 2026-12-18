@@ -14,7 +14,7 @@
     "node": ">=12"
   },
   "scripts": {
-    "test": "standard && tape test.js test/property.mjs && tsc -p test/types/no-temporal.json && tsc -p test/types/temporal.json"
+    "test": "standard && tape test.js test/property.mjs && tsc -p test/types/no-temporal.json && tsc -p test/types/temporal.json && tsc -p test/types/js.json"
   },
   "keywords": [
     "postgres",
@@ -24,6 +24,7 @@
   "dependencies": {},
   "devDependencies": {
     "@hegeldev/hegel": "^0.6.7",
+    "@types/node": "^26.6.12",
     "standard": "^17.0.0",
     "tape": "^5.0.0",
     "typescript": "^7.0.2"

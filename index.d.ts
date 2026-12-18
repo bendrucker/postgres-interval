@@ -86,9 +86,31 @@ declare namespace PostgresInterval {
      */
     toTemporalDuration(): TemporalDuration;
   }
+}
+
+declare const PostgresInterval: {
+  /**
+   * Parse Postgres interval columns.
+   *
+   * ```js
+   * var parse = require('postgres-interval')
+   * var interval = parse('01:02:03')
+   * // => { hours: 1, minutes: 2, seconds: 3 }
+   * interval.toPostgres()
+   * // 1 hour 2 minutes 3 seconds
+   * interval.toISOString()
+   * // P0Y0M0DT1H2M3S
+   * interval.toISOStringShort()
+   * // PT1H2M3S
+   * ```
+   *
+   * @param raw A Postgres interval string.
+   */
+  (raw?: string): PostgresInterval.IPostgresInterval;
+  new (raw?: string): PostgresInterval.IPostgresInterval;
 
   /**
-   * Parses a Postgres interval string into a plain object, without the methods of {@link IPostgresInterval}.
+   * Parses a Postgres interval string into a plain object, without the methods of {@link PostgresInterval.IPostgresInterval}.
    *
    * ```js
    * var PostgresInterval = require('postgres-interval')
@@ -96,26 +118,7 @@ declare namespace PostgresInterval {
    * // => { years: 0, months: 0, days: 0, hours: 1, minutes: 2, seconds: 3, milliseconds: 0 }
    * ```
    */
-  export function parse(raw: string): IPlainPostgresInterval;
-}
-
-/**
- * Parse Postgres interval columns.
- *
- * ```js
- * var parse = require('postgres-interval')
- * var interval = parse('01:02:03')
- * // => { hours: 1, minutes: 2, seconds: 3 }
- * interval.toPostgres()
- * // 1 hour 2 minutes 3 seconds
- * interval.toISOString()
- * // P0Y0M0DT1H2M3S
- * interval.toISOStringShort()
- * // PT1H2M3S
- * ```
- *
- * @param raw A Postgres interval string.
- */
-declare function PostgresInterval(raw?: string): PostgresInterval.IPostgresInterval;
+  parse(raw: string): PostgresInterval.IPlainPostgresInterval;
+};
 
 export = PostgresInterval;
