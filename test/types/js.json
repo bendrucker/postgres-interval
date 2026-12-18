@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": false,
+    "types": [
+      "node"
+    ],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": true,
+    "lib": [
+      "ES2024",
+      "esnext.temporal"
+    ],
+    "noImplicitAny": false
+  },
+  "files": [
+    "../../test.js",
+    "../property.mjs"
+  ]
+}
