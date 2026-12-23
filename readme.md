@@ -43,6 +43,8 @@ A Postgres interval string.
 
 This package is focused on parsing Postgres outputs. It optimizes for performance by assuming that inputs follow the default interval format. It does not perform any validation on the input. If any interval field is not found, its value will be set to `0` in the returned `interval`.
 
+Postgres 17 and later support infinite intervals. For `infinity` and `-infinity`, every field is set to `Infinity` or `-Infinity`.
+
 #### `interval.toPostgres()` -> `string`
 
 Returns an interval string. This allows the interval object to be passed into prepared statements.
@@ -53,9 +55,11 @@ Returns an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) complian
 
 Also available as `interval.toISO()` for backwards compatibility.
 
+ISO 8601 has no infinite durations, so this throws a `RangeError` for `infinity` and `-infinity`.
+
 #### `interval.toISOStringShort()` -> `string`
 
-Returns an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) compliant string shortened to minimum length, for example `PT9M`.
+Returns an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) compliant string shortened to minimum length, for example `PT9M`. Throws a `RangeError` for infinite intervals, like `toISOString()`.
 
 #### `interval.toTemporalDuration()` -> `Temporal.Duration`
 
@@ -63,7 +67,7 @@ Returns a [`Temporal.Duration`](https://tc39.es/proposal-temporal/docs/duration.
 
 Requires `globalThis.Temporal`. It ships unflagged in Node 26+. On older runtimes, install a polyfill such as [`@js-temporal/polyfill`](https://www.npmjs.com/package/@js-temporal/polyfill) and assign it to `globalThis.Temporal`. The method throws if `Temporal` is unavailable.
 
-Postgres mixed-sign intervals (e.g. `1 mon -1 days`) throw a `RangeError`. `Temporal.Duration` requires all fields to share a single sign, which these intervals violate.
+Postgres mixed-sign intervals (e.g. `1 mon -1 days`) throw a `RangeError`. `Temporal.Duration` requires all fields to share a single sign, which these intervals violate. Infinite intervals throw a `RangeError` too.
 
 The `Temporal` types are not yet in the default TypeScript lib. To resolve the return type, your project needs Temporal lib types: the TypeScript lib once available, or the `@js-temporal/polyfill` types. This package adds no type dependency.
 

@@ -32,6 +32,8 @@ declare namespace PostgresInterval {
      *
      * Also available as {@link toISOString toISOString}.
      *
+     * Throws a `RangeError` for infinite intervals.
+     *
      * ```js
      * var parse = require('postgres-interval')
      * var interval = parse('01:02:03')
@@ -46,6 +48,8 @@ declare namespace PostgresInterval {
      *
      * Also available as {@link toISO toISO} for backwards compatibility.
      *
+     * Throws a `RangeError` for infinite intervals.
+     *
      * ```js
      * var parse = require('postgres-interval')
      * var interval = parse('01:02:03')
@@ -57,6 +61,8 @@ declare namespace PostgresInterval {
     toISOString(): string;
     /**
      * Returns an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) compliant string shortened to minimum length, for example `PT9M`.
+     *
+     * Throws a `RangeError` for infinite intervals.
      *
      * ```js
      * var parse = require('postgres-interval')
@@ -72,7 +78,7 @@ declare namespace PostgresInterval {
      *
      * Requires `globalThis.Temporal` (Node 26+, or a polyfill assigned to the global). Throws otherwise.
      *
-     * Postgres mixed-sign intervals (e.g. `1 mon -1 days`) throw a `RangeError`, because `Temporal.Duration` requires a single sign across all fields.
+     * Postgres mixed-sign intervals (e.g. `1 mon -1 days`) throw a `RangeError`, because `Temporal.Duration` requires a single sign across all fields. Infinite intervals throw a `RangeError` too.
      *
      * The return type is `Temporal.Duration` when your project declares a global `Temporal` (the `esnext.temporal` lib, or a polyfill's global types), and `unknown` otherwise.
      *
@@ -103,6 +109,8 @@ declare const PostgresInterval: {
    * interval.toISOStringShort()
    * // PT1H2M3S
    * ```
+   *
+   * For `infinity` and `-infinity` (Postgres 17+), every field is `Infinity` or `-Infinity`.
    *
    * @param raw A Postgres interval string.
    */
