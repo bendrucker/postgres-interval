@@ -58,6 +58,19 @@ test(function (t) {
       t.end()
     })
 
+    t.test('infinity', function (t) {
+      const fields = ['years', 'months', 'days', 'hours', 'minutes', 'seconds', 'milliseconds']
+
+      fields.forEach(function (field) {
+        t.equal(interval('infinity')[field], Infinity, field)
+        t.equal(interval('-infinity')[field], -Infinity, field)
+        t.equal(PostgresInterval.parse('infinity')[field], Infinity, field)
+        t.equal(PostgresInterval.parse('-infinity')[field], -Infinity, field)
+      })
+
+      t.end()
+    })
+
     t.end()
   })
 
@@ -76,6 +89,8 @@ test(function (t) {
     t.equal(interval('00:00:01.000001').toPostgres(), '1.000001 seconds')
     t.equal(interval('00:00:00.000105').toPostgres(), '0.000105 seconds')
     t.equal(interval('-00:00:00.000105').toPostgres(), '-0.000105 seconds')
+    t.equal(interval('infinity').toPostgres(), 'infinity')
+    t.equal(interval('-infinity').toPostgres(), '-infinity')
 
     t.end()
   })
@@ -95,6 +110,8 @@ test(function (t) {
     t.equal(interval('-00:00:59.999999').toISOString(), 'P0Y0M0DT0H0M-59.999999S')
     t.equal(interval('00:00:01.000001').toISOString(), 'P0Y0M0DT0H0M1.000001S')
     t.equal(interval('-00:00:00.000105').toISOString(), 'P0Y0M0DT0H0M-0.000105S')
+    t.throws(function () { interval('infinity').toISOString() }, RangeError)
+    t.throws(function () { interval('-infinity').toISOString() }, RangeError)
     t.end()
   })
 
@@ -117,6 +134,8 @@ test(function (t) {
     t.equal(interval('00:00:00.123456').toISOStringShort(), 'PT0.123456S')
     t.equal(interval('-00:00:00.123456').toISOStringShort(), 'PT-0.123456S')
     t.equal(interval('00:00:00.000105').toISOStringShort(), 'PT0.000105S')
+    t.throws(function () { interval('infinity').toISOStringShort() }, RangeError)
+    t.throws(function () { interval('-infinity').toISOStringShort() }, RangeError)
     t.end()
   })
 
@@ -142,6 +161,10 @@ test(function (t) {
       t.throws(function () {
         interval('1 mon -1 days').toTemporalDuration()
       }, RangeError, 'mixed-sign interval throws')
+
+      t.throws(function () {
+        interval('infinity').toTemporalDuration()
+      }, RangeError, 'infinite interval throws')
 
       const negative = interval('-01:02:03').toTemporalDuration()
       t.equal(negative.sign, -1)

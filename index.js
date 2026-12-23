@@ -19,6 +19,14 @@ function PostgresInterval (raw) {
 }
 
 PostgresInterval.prototype.toPostgres = function () {
+  if (this.years === Infinity) {
+    return 'infinity'
+  }
+
+  if (this.years === -Infinity) {
+    return '-infinity'
+  }
+
   let postgresString = ''
 
   if (this.years) {
@@ -113,6 +121,10 @@ PostgresInterval.prototype.toTemporalDuration = function () {
 }
 
 function toISOString ({ short }) {
+  if (this.years === Infinity || this.years === -Infinity) {
+    throw new RangeError('An infinite interval cannot be represented as an ISO 8601 duration')
+  }
+
   let datePart = ''
 
   if (!short || this.years) {
@@ -200,8 +212,29 @@ function parseMillisecond (interval) {
   return currentValue / Math.pow(10, remainder)
 }
 
+function setAll (instance, value) {
+  instance.years = value
+  instance.months = value
+  instance.days = value
+  instance.hours = value
+  instance.minutes = value
+  instance.seconds = value
+  instance.milliseconds = value
+}
+
 function parse (instance, interval) {
   if (!interval) {
+    return
+  }
+
+  // Postgres 17+ outputs infinite intervals as these exact strings
+  if (interval === 'infinity') {
+    setAll(instance, Infinity)
+    return
+  }
+
+  if (interval === '-infinity') {
+    setAll(instance, -Infinity)
     return
   }
 
